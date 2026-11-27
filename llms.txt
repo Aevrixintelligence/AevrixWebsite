@@ -1,0 +1,37 @@
+# Aevrix Intelligence
+
+> Aevrix Intelligence builds an enterprise visual AI (computer vision) platform. Organisations connect live CCTV/IP camera feeds, recorded video archives or image datasets, then ask questions in plain English and get instant answers, real-time alerts and timestamped evidence clips. It runs on-premise or in the customer's private cloud, so raw video and images never leave the customer's servers.
+
+Key facts:
+
+- Product: Aevrix Visual Intelligence, an AI video analytics and computer vision platform.
+- Deployment: on-premise servers, edge devices (NVIDIA Jetson) or the customer's own AWS/Azure tenancy. No mandatory vendor cloud.
+- Privacy: raw frames are processed where they are stored; only short text descriptions of detected content are used to answer queries. Supports GDPR, UK GDPR and EU AI Act obligations; customers choose their own data residency.
+- Performance: most natural-language queries answered in under 10 seconds; up to 100+ concurrent camera/data sources; 100% of frames analysed; sub-100 ms detection latency on GPU/Jetson.
+- Integrations: REST API, webhooks, Slack, Microsoft Teams, Grafana, Splunk; works with any ONVIF IP camera, NVR or DVR.
+- Built for: enterprises in manufacturing, logistics and warehousing, retail, healthcare, agriculture and smart cities. Available to clients worldwide, including the US, UK, EU, Middle East, Australia, Asia and India.
+- Contact: info@aevrixintelligence.com · LinkedIn: https://www.linkedin.com/company/aevrixintelligence. Typical first step is a 30-minute call and a pilot on the customer's own footage.
+
+## Solutions
+
+- [Real-Time Object Detection](https://aevrixintelligence.com/solutions/object-detection/): detect, track and count people, vehicles, PPE, defects and packages across 100+ live CCTV feeds with cross-camera tracking, custom zones and webhook alerts.
+- [Prompt-Based Visual Search](https://aevrixintelligence.com/solutions/visual-search/): zero-shot, open-vocabulary detection. Type "person in red hoodie" or "yellow helmet" and find it across live feeds and archives with no training data or retraining.
+- [Chatbot for Your Visual Data](https://aevrixintelligence.com/solutions/chatbot/): conversational AI over video and image archives; answers come with timestamped clips and frame extracts; available in Slack, Teams or via REST API.
+- [Face Recognition](https://aevrixintelligence.com/solutions/face-recognition/): on-premise face recognition for consent-based access control, attendance and watchlist alerts; face embeddings never leave the customer's infrastructure.
+
+## Industries
+
+- [Manufacturing](https://aevrixintelligence.com/industries/manufacturing/): visual quality control and defect detection, PPE compliance, production-line monitoring using existing plant cameras.
+- [Retail](https://aevrixintelligence.com/industries/retail/): shelf compliance and out-of-stock detection, queue analysis, footfall and loss prevention.
+- [Logistics & Warehousing](https://aevrixintelligence.com/industries/logistics/): yard, dock and loading-bay monitoring, vehicle tracking, warehouse safety and inventory visibility.
+- [Healthcare](https://aevrixintelligence.com/industries/healthcare/): hand-hygiene compliance, patient flow and equipment tracking, fully on-premise.
+- [Agriculture](https://aevrixintelligence.com/industries/agriculture/): crop health and livestock monitoring from drone, fixed-camera and satellite imagery.
+- [Smart Cities & Public Safety](https://aevrixintelligence.com/industries/smart-cities/): traffic intelligence, crowd analytics and public-safety alerts on existing city camera networks.
+
+## Trust
+
+- [Security & Compliance](https://aevrixintelligence.com/security/): on-prem architecture, data residency, role-based access, configurable retention, GDPR / UK GDPR / EU AI Act support, DPA and security questionnaires under NDA.
+
+## Optional
+
+- [Homepage and FAQ](https://aevrixintelligence.com/#faq)

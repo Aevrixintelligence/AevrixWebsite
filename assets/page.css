@@ -30,13 +30,73 @@ body{padding-top:60px}
 .mb{display:none;width:44px;height:44px;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:8px;background:none;border:none;cursor:pointer}
 .mb:hover{background:var(--bg)}
 .mb span{width:20px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
-.mm{display:none;position:fixed;inset:60px 0 0;z-index:899;background:rgba(255,255,255,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:flex-start;padding-top:32px;gap:4px;overflow-y:auto}
-.mm.open{display:flex}
-.mm .nl{font-size:1rem;padding:14px 40px;width:100%;max-width:320px;text-align:center;color:var(--text);border-radius:10px}
-.mm .nc{margin-top:12px;width:80%;max-width:280px;text-align:center;padding:14px}
-.mm-grp{width:100%;max-width:320px;border-top:1px solid var(--border);margin-top:10px;padding-top:10px}
-.mm-grp h4{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--light);margin:6px 0 4px;text-align:center;font-weight:600}
-.mm-grp .nl{font-size:.9rem;padding:10px 20px}
+/* ── Mobile menu: dark "command centre" ── */
+.mm{display:none;position:fixed;inset:60px 0 0;z-index:899;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:6px 20px calc(28px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;color:#e6fffb;
+  background:
+    radial-gradient(120% 60% at 100% 0%,rgba(0,212,195,.22),transparent 60%),
+    radial-gradient(90% 50% at 0% 100%,rgba(0,184,169,.18),transparent 65%),
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/28px 28px,
+    #060b16}
+.mm.open{display:flex;animation:mmIn .35s ease both}
+@keyframes mmIn{from{opacity:0}to{opacity:1}}
+@keyframes mmUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes mmPulse{0%,100%{box-shadow:0 0 0 0 rgba(0,212,195,.6)}50%{box-shadow:0 0 0 6px rgba(0,212,195,0)}}
+@keyframes mmShine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+/* header turns dark while menu is open */
+body:has(.mm.open) nav{background:rgba(6,11,22,.96)!important;border-bottom-color:rgba(0,212,195,.18)!important;box-shadow:0 1px 0 rgba(0,212,195,.12)}
+body:has(.mm.open) .mb:hover{background:rgba(255,255,255,.06)}
+body:has(.mm.open) .mb span{background:#e6fffb}
+.mb[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.mb[aria-expanded="true"] span:nth-child(2){opacity:0}
+.mb[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mm>.nl:first-child{display:none}
+/* section labels */
+.mm-grp{display:flex;flex-direction:column;width:100%;max-width:none;border-top:none;margin-top:18px;padding-top:0;counter-reset:mmi}
+.mm-grp h4{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0 2px;font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#00d4c3;text-align:left}
+.mm-grp h4::before{content:"";width:7px;height:7px;border-radius:50%;background:#00d4c3;animation:mmPulse 2s infinite}
+.mm-grp h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(0,212,195,.45),transparent)}
+/* base link */
+.mm .nl{position:relative;display:flex;align-items:center;width:100%;text-align:left;color:#e6fffb;font-weight:500;border-radius:14px;border-bottom:none;-webkit-tap-highlight-color:transparent;transition:border-color .25s,background .25s,transform .15s,box-shadow .25s}
+.mm .nl:active{transform:scale(.97)}
+/* capabilities: numbered glass cards, 2 x 2 */
+.mm-grp:nth-of-type(1){display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mm-grp:nth-of-type(1) h4{grid-column:1/-1;margin-bottom:2px}
+.mm-grp:nth-of-type(1) .nl{counter-increment:mmi;flex-direction:column;align-items:flex-start;justify-content:flex-end;min-height:92px;padding:14px;font-size:.95rem;line-height:1.25;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.mm-grp:nth-of-type(1) .nl::before{content:counter(mmi,decimal-leading-zero);position:absolute;top:12px;left:14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.68rem;color:#00d4c3;letter-spacing:.08em}
+.mm-grp:nth-of-type(1) .nl::after{content:"";position:absolute;top:-30px;right:-30px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,195,.35),transparent 70%);opacity:.5;transition:opacity .25s}
+.mm-grp:nth-of-type(1) .nl:hover,.mm-grp:nth-of-type(1) .nl:active{border-color:rgba(0,212,195,.6);box-shadow:0 0 24px rgba(0,212,195,.18),inset 0 0 0 1px rgba(0,212,195,.25)}
+.mm-grp:nth-of-type(1) .nl:hover::after{opacity:1}
+/* industries: glass chips, 2 columns */
+.mm-grp:nth-of-type(2){display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mm-grp:nth-of-type(2) h4{grid-column:1/-1;margin-bottom:4px}
+.mm-grp:nth-of-type(2) .nl{padding:12px 14px;font-size:.9rem;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.mm-grp:nth-of-type(2) .nl::before{content:"";width:5px;height:5px;margin-right:10px;border-radius:50%;background:#00d4c3;box-shadow:0 0 8px #00d4c3;flex-shrink:0}
+.mm-grp:nth-of-type(2) .nl:hover,.mm-grp:nth-of-type(2) .nl:active{border-color:rgba(0,212,195,.5);background:rgba(0,212,195,.08)}
+/* quick links: big rows with arrows */
+.mm-grp:nth-of-type(3){margin-top:22px;border-top:1px solid rgba(255,255,255,.08)}
+.mm-grp:nth-of-type(3) .nl{justify-content:space-between;padding:16px 4px;font-size:1.15rem;font-weight:600;letter-spacing:-.01em;border-radius:0;border-bottom:1px solid rgba(255,255,255,.08)}
+.mm-grp:nth-of-type(3) .nl::after{content:"↗";font-size:1rem;color:#00d4c3;transition:transform .25s}
+.mm-grp:nth-of-type(3) .nl:hover{color:#00d4c3}
+.mm-grp:nth-of-type(3) .nl:hover::after{transform:translate(3px,-3px)}
+/* CTA */
+.mm .nc{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;height:auto;min-height:54px;line-height:1.2;margin:24px 0 0;width:100%;max-width:none;padding:16px;border:none;border-radius:14px;text-align:center;font-size:1rem;font-weight:700;letter-spacing:.01em;color:#03201d;background:linear-gradient(135deg,#00d4c3,#00b8a9 55%,#5eead4);box-shadow:0 10px 30px rgba(0,212,195,.35),0 0 0 1px rgba(255,255,255,.15) inset}
+.mm .nc::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:mmShine 3.2s ease-in-out infinite}
+/* live status line */
+.mm::after{content:"● AI ONLINE  ·  ON-PREM  ·  GDPR READY";display:block;margin-top:18px;text-align:center;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.6rem;letter-spacing:.16em;color:rgba(230,255,251,.45)}
+/* staggered entrance */
+.mm.open .mm-grp h4,.mm.open .mm-grp .nl,.mm.open .nc{animation:mmUp .5s cubic-bezier(.2,.8,.2,1) both}
+.mm.open .mm-grp:nth-of-type(1) .nl:nth-of-type(1){animation-delay:.05s}
+.mm.open .mm-grp:nth-of-type(1) .nl:nth-of-type(2){animation-delay:.09s}
+.mm.open .mm-grp:nth-of-type(1) .nl:nth-of-type(3){animation-delay:.13s}
+.mm.open .mm-grp:nth-of-type(1) .nl:nth-of-type(4){animation-delay:.17s}
+.mm.open .mm-grp:nth-of-type(2) h4{animation-delay:.2s}
+.mm.open .mm-grp:nth-of-type(2) .nl{animation-delay:.24s}
+.mm.open .mm-grp:nth-of-type(2) .nl:nth-of-type(n+3){animation-delay:.28s}
+.mm.open .mm-grp:nth-of-type(2) .nl:nth-of-type(n+5){animation-delay:.32s}
+.mm.open .mm-grp:nth-of-type(3) .nl{animation-delay:.36s}
+.mm.open .nc{animation-delay:.42s}
+@media (prefers-reduced-motion:reduce){.mm.open,.mm.open *,.mm .nc::after,.mm-grp h4::before{animation:none!important}}
 
 /* MEGA MENU */
 .nl-drop{position:relative}
@@ -145,6 +205,22 @@ footer a:hover{color:#fff}
   .cta-strip{padding:36px 24px}
   .bc{padding-top:20px}
   .p-hero{padding-top:18px}
+}
+/* Hero + CTA buttons: equal size, aligned, never ragged */
+.p-cta .btn-dark,.p-cta .btn-out,.cta-strip .btn-dark{justify-content:center;min-height:48px;box-sizing:border-box}
+.p-cta .btn-dark{border:1.5px solid transparent}
+@media(max-width:1024px){
+  .p-hero:not(.p-hero-stacked) .p-hero-top,.p-hero:not(.p-hero-stacked)>div:first-child{text-align:center}
+  .p-hero:not(.p-hero-stacked) .lede{margin-left:auto;margin-right:auto}
+  .p-cta{justify-content:center}
+}
+@media(max-width:560px){
+  .p-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:420px;margin-left:auto;margin-right:auto}
+  .p-cta .btn-dark,.p-cta .btn-out{width:100%;padding:13px 12px;font-size:.9rem;white-space:nowrap}
+  .cta-strip .btn-dark{width:100%;max-width:320px}
+}
+@media(max-width:359px){
+  .p-cta{grid-template-columns:1fr}
 }
 
 /* CONTACT MODAL */
